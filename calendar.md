@@ -17,9 +17,11 @@ Storyline: we collect more fitness data than ever, but does that data actually h
 - Sources log: sources/smartwatch-vo2-max-accuracy-sources.md
 
 ### 2026-11-18 · What can a fitness test tell you that your smartwatch can't?
-- Status: planned
+- Status: STAGED (preview) — awaiting merge approval. Branch blog/vo2-max-test-vs-smartwatch in aerocardia-site-v2.
 - Brief: Additional insights available through direct physiological testing, acknowledging that wearables and lab tests serve different purposes. Heart rate vs VO2max estimates.
 - ICP pain: Difficulty understanding whether lab tests are worth the investment.
+- Target keyword: vo2 max test vs smartwatch (seo_title: "VO2 Max Test vs. Smartwatch: What Each One Tells You")
+- Sources log: sources/vo2-max-test-vs-smartwatch-sources.md
 
 ### 2026-11-25 · Better data doesn't always mean better decisions. Here's what matters.
 - Status: planned
