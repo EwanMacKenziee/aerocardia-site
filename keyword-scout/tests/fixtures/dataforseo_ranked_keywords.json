@@ -1,0 +1,33 @@
+{
+  "version": "0.1.20261201",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "tasks": [
+    {
+      "status_code": 20000,
+      "status_message": "Ok.",
+      "result": [
+        {
+          "items": [
+            {
+              "keyword_data": {
+                "keyword": "metabolic testing near me",
+                "keyword_info": {
+                  "search_volume": 1300,
+                  "cpc": 2.1,
+                  "competition": 0.5
+                },
+                "keyword_properties": {
+                  "keyword_difficulty": 55
+                }
+              },
+              "ranked_serp_element": {
+                "serp_item": { "rank_absolute": 3, "relative_url": "/vo2-max-testing" }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+# Compliance word lists for Keyword Scout.
+# Matching is case-insensitive and matches INSIDE words (plain substring, not
+# word-boundary regex) per the build spec, section 7.
+#
+# `blocked` terms are excluded from scoring/clustering and written to
+# flagged.csv — never silently dropped. `review` terms are kept in the
+# pipeline but flagged for a human to check before a brief goes out.
+#
+# This list is specific to ad/keyword targeting (what terms to bid on or
+# write toward). It is deliberately narrower than, but consistent with, the
+# editorial rules in the site's CLAUDE.md and Device-Advertising-Avoid-List.md.
+
+blocked:
+  - diagnose
+  - diagnosis
+  - detect
+  - disease
+  - copd
+  - asthma
+  - heart failure
+  - arrhythmia
+  - cardiopulmonary
+  - pulmonary function
+  - lung function test
+  - spirometry
+  - ecg
+  - ekg
+  - patient
+  - clinical
+  - medical device
+  - hospital
+  - rehab protocol
+  - treatment
+  - symptom
+
+review:
+  - heart health
+  - breathing problems
+  - long covid
+  - cardiac
+  - oxygen saturation
+  - blood pressure

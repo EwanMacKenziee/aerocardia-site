@@ -1,0 +1,64 @@
+# Keyword Scout configuration. Secrets stay in .env — this file holds
+# non-secret run parameters.
+
+markets:
+  CA: { location_code: 2124, language_code: en }
+  US: { location_code: 2840, language_code: en }
+
+# Hard stop on estimated spend for a single `run` invocation. `scout estimate`
+# checks against this before any paid call is made; `run` refuses to start
+# over budget unless --force is passed. [VERIFY] pick a number that matches
+# actual DataForSEO per-request pricing on the account.
+budget:
+  max_spend_usd: 25.00
+
+# DataForSEO Labs endpoints this tool calls. Confirmed against
+# docs.dataforseo.com (Dec 2026) — re-check before relying on them if the
+# API changes:
+#   dataforseo_labs/google/keyword_ideas/live     -> seed expansion
+#   dataforseo_labs/google/ranked_keywords/live   -> competitor-ranked keywords
+#   keywords_data/google_ads/search_volume/live   -> [VERIFY] bulk volume/CPC lookup for
+#                                                     keyword strings with no volume yet (e.g. GSC queries)
+dataforseo:
+  base_url: https://api.dataforseo.com
+  keyword_ideas_path: /v3/dataforseo_labs/google/keyword_ideas/live
+  ranked_keywords_path: /v3/dataforseo_labs/google/ranked_keywords/live
+  search_volume_path: /v3/keywords_data/google_ads/search_volume/live
+  keyword_ideas_limit: 200
+  ranked_keywords_limit: 200
+
+anthropic:
+  model: claude-sonnet-5-5
+  cluster_batch_size: 40
+
+# Facts given to the LLM for the relevance score and for drafting briefs.
+# Keep this in sync with CLAUDE.md — wellness framing only, no diagnostic or
+# clinical language, no ECG claim.
+product_facts:
+  name: ARO2
+  company: AeroCardia
+  description: >
+    A mouthpiece-based monitor that measures VO2, VCO2, RER, airflow, heart
+    rate and PPG. It does not capture ECG. Positioned as a general wellness
+    and performance device for athletes and coaches.
+  does_not: [ECG, diagnosis, disease detection, medical treatment]
+  status: pre-launch
+
+# Existing aerocardia.com pages briefs can link to.
+internal_links:
+  - { title: "Product", url: "/product.html" }
+  - { title: "How it works", url: "/how-it-works.html" }
+  - { title: "About", url: "/about.html" }
+  - { title: "Waitlist", url: "/waitlist.html" }
+
+# Weights for the priority formula: priority = demand^w * winnability^w *
+# relevance^w * intent^w (weighted geometric mean, each factor in 0-1).
+scoring_weights:
+  demand: 1.0
+  winnability: 1.0
+  relevance: 1.0
+  intent: 1.0
+
+output:
+  top_n_briefs: 15
+  ads_themes_count: 50

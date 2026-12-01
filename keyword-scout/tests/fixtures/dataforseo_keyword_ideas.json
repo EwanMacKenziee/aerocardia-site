@@ -1,0 +1,48 @@
+{
+  "version": "0.1.20261201",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "tasks": [
+    {
+      "status_code": 20000,
+      "status_message": "Ok.",
+      "result": [
+        {
+          "items": [
+            {
+              "keyword": "vo2 max test",
+              "location_code": 2840,
+              "language_code": "en",
+              "keyword_info": {
+                "search_volume": 4400,
+                "cpc": 1.2,
+                "competition": 0.35,
+                "monthly_searches": [
+                  { "year": 2026, "month": 11, "search_volume": 4200 },
+                  { "year": 2026, "month": 10, "search_volume": 4600 }
+                ]
+              },
+              "keyword_properties": {
+                "keyword_difficulty": 42
+              }
+            },
+            {
+              "keyword": "vo2 max tracker",
+              "location_code": 2840,
+              "language_code": "en",
+              "keyword_info": {
+                "search_volume": 880,
+                "cpc": 0.9,
+                "competition": 0.2,
+                "monthly_searches": []
+              },
+              "keyword_properties": {
+                "keyword_difficulty": 28
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
