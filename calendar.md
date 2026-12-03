@@ -31,20 +31,24 @@ Storyline: we collect more fitness data than ever, but does that data actually h
 ## December: From tracking to measuring
 Storyline: moving our audience from tracking fitness data to recognizing the value of actually measuring their physiology.
 
-### 2026-12-02 · Your HR tells you how hard you're working. But what doesn't it tell you?
+### 2026-12-02 · LT1/LT2 vs. VT1/VT2: why your platforms disagree
 - Status: planned
-- Brief: The difference between monitoring heart rate and measuring oxygen consumption. Why HR alone can't fully describe the body's metabolic response to exercise. Wearable metrics are only part of the physiological picture.
-- ICP pain: "I track my HR, but I don't fully understand what's happening in my body."
+- Brief: Explain the difference between LT1/LT2 (blood-lactate breakpoints) and VT1/VT2 (ventilatory/gas-exchange breakpoints) for data-driven athletes confused by different platforms reporting different threshold numbers. Education only, no individual prescription.
+- ICP pain: Different tools/coaches report different threshold numbers and it's unclear why, or which to trust.
+- Target keyword: lactate threshold vs ventilatory threshold (seo_title TBD during draft)
+- Sources log: sources/lactate-threshold-vs-ventilatory-threshold-sources.md
 
-### 2026-12-09 · What does oxygen consumption actually reveal?
+### 2026-12-09 · What should you expect from a VO2max test?
 - Status: planned
-- Brief: What VO2 measures, how it relates to exercise intensity and aerobic metabolism, and why directly measuring oxygen consumption provides information wearables can't directly observe. No mortality, longevity or disease-risk claims.
-- ICP pain: "I know all these metrics but don't know what to do with them."
+- Brief: Walk through standard graded/ramp exercise test protocols and common alternatives (treadmill, cycle ergometer, field tests) in neutral, cited terms. FLAGGED: the original brief asked to describe AeroCardia's test as "less invasive" and detail app-guidance / stationary-bike / Zwift / phone integration — these are ARO2 product and comparative-superiority claims, which CLAUDE.md bans outright for pre-launch ARO2 ("make no ARO2 product claims," "do not mention accuracy or superiority"). Default: keep ARO2 to a generic "coming soon" mention with no feature claims unless Ewan explicitly overrides this rule for this post.
+- ICP pain: Intimidated by lab testing / unsure what it actually involves.
+- Target keyword: TBD — check overlap with existing "vo2 max test vs smartwatch" (11-18) and "smartwatch vo2 max accuracy" (11-11); needs a distinct angle (e.g. "vo2 max test protocol").
 
-### 2026-12-16 · If measuring VO2max is so valuable, why don't more people do it?
+### 2026-12-16 · Can breathwork improve your VO2max?
 - Status: planned
-- Brief: Barriers to lab testing (equipment cost, availability, scheduling). Awareness of the accessibility problem AeroCardia is working to address. "Coming soon" allowed; no availability, pricing, shipping, accuracy or superiority claims.
-- ICP pain: Lab testing feels out of reach.
+- Brief: Breathing techniques used during exercise and at rest (e.g. respiratory muscle training, controlled-breathing drills) and their researched relationship to VO2max and endurance performance. FLAGGED: original brief framed this as breathwork "to increase" VO2max — that's a results guarantee, and evidence that breathing techniques raise VO2max itself (vs. improving RPE/time-trial performance) is limited/mixed. Write as "what the research shows," heavily cited and hedged, not as a settled claim. No individual training prescriptions.
+- ICP pain: Looking for another lever besides more training volume.
+- Target keyword: TBD
 
 ### 2026-12-23 · Why measuring your fitness once is not enough.
 - Status: planned
