@@ -42,6 +42,25 @@ def write_keywords_csv(path: Path, keywords: list[KeywordIdea], cluster_by_keywo
             )
 
 
+def write_gsc_queries_csv(path: Path, keywords: list[KeywordIdea]) -> None:
+    """Raw Search Console queries, no DataForSEO/Anthropic involved — for the
+    free `gsc-export` command. No volume/CPC/difficulty columns because
+    nothing here ever calls an API that would provide them."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["query", "clicks", "impressions", "position"])
+        for kw in keywords:
+            writer.writerow(
+                [
+                    kw.keyword,
+                    kw.clicks if kw.clicks is not None else "",
+                    kw.impressions if kw.impressions is not None else "",
+                    kw.position if kw.position is not None else "",
+                ]
+            )
+
+
 def write_clusters_csv(path: Path, scores: list[ClusterScore]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", newline="", encoding="utf-8") as f:

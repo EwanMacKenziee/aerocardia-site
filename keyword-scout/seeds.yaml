@@ -1,3 +1,17 @@
-seeds: [vo2 max test, metabolic testing, vo2 max tracker, ventilatory threshold, endurance training device]
+seeds:
+  [
+    vo2 max test,
+    vo2 max tracker,
+    metabolic testing,
+    ventilatory threshold,
+    lactate threshold training,
+    zone 2 training,
+    endurance training device,
+    wearable fitness tracker,
+    at home metabolic test,
+    marathon training data,
+    cycling performance tracking,
+    running economy,
+  ]
 markets: [CA, US]
 min_volume: 20

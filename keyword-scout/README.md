@@ -28,10 +28,23 @@ scout run --seeds seeds.yaml --competitors vo2master.com,pnoe.com --top 15
 scout run --gsc-only
 scout estimate --seeds seeds.yaml
 scout cache clear
+scout gsc-export --days 90
 ```
 
 Outputs land in `out/<run-date>/`: `keywords.csv`, `clusters.csv`,
 `flagged.csv`, `briefs/<slug>.md`, `ads_themes.txt`, `run.log`.
+
+### Free path: `scout gsc-export`
+
+`run` always calls DataForSEO (volumes/CPC/difficulty) and Anthropic
+(clustering, scoring, briefs) — both paid, even in `--gsc-only` mode, since
+GSC queries still get enriched and clustered. `gsc-export` is the actual
+$0 option: it pulls aerocardia.com's own Search Console queries, runs them
+through the free compliance word-list filter (pure Python, no API calls),
+and writes `out/<date>/gsc_queries.csv` (query/clicks/impressions/position
+— no volume or difficulty, since nothing here can provide that) plus
+`gsc_flagged.csv`. No clustering, scoring, or briefs. Needs only
+`GSC_CREDENTIALS_PATH` / `GSC_PROPERTY` in `.env`.
 
 ## How compliance works
 

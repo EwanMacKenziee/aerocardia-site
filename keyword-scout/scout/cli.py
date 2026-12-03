@@ -13,7 +13,15 @@ from scout.pipeline.cluster import cluster_keywords
 from scout.pipeline.collect import collect_gsc_queries, collect_seed_and_competitor_keywords
 from scout.pipeline.compliance import run_filter_stage
 from scout.pipeline.enrich import enrich_gsc_queries
-from scout.pipeline.output import write_ads_themes, write_briefs, write_clusters_csv, write_flagged_csv, write_keywords_csv, write_run_log
+from scout.pipeline.output import (
+    write_ads_themes,
+    write_briefs,
+    write_clusters_csv,
+    write_flagged_csv,
+    write_gsc_queries_csv,
+    write_keywords_csv,
+    write_run_log,
+)
 from scout.pipeline.score import build_keyword_lookup, rate_relevance, score_clusters
 from scout.providers.base import KeywordIdea
 from scout.providers.dataforseo import DataForSEOProvider
@@ -57,6 +65,45 @@ def estimate(
     for note in est.notes:
         typer.echo(f"  note: {note}")
     cache.close()
+
+
+@app.command("gsc-export")
+def gsc_export(
+    days: int = typer.Option(90, "--days", help="How many days of Search Console history to pull"),
+):
+    """Free path: dump aerocardia.com's own Search Console queries straight to CSV.
+
+    No DataForSEO calls (no volume/CPC/difficulty) and no Anthropic calls (no
+    clustering, scoring or briefs) - just the compliance word-list filter,
+    which is plain Python and costs nothing. Requires GSC_CREDENTIALS_PATH
+    and GSC_PROPERTY in .env; nothing else.
+    """
+    load_dotenv()
+    secrets = Secrets.from_env()
+    compliance_cfg = ComplianceConfig.load("compliance.yaml")
+
+    if not secrets.has_gsc:
+        typer.echo("GSC_CREDENTIALS_PATH / GSC_PROPERTY not set - required for gsc-export.", err=True)
+        raise typer.Exit(1)
+
+    gsc_provider = try_build_gsc_provider(secrets.gsc_credentials_path, secrets.gsc_property)
+    if gsc_provider is None:
+        typer.echo("GSC provider failed to initialize - check GSC_CREDENTIALS_PATH and GSC_PROPERTY.", err=True)
+        raise typer.Exit(1)
+
+    queries = collect_gsc_queries(gsc_provider, days=days)
+    logger.info("Pulled %d queries from Search Console", len(queries))
+
+    filter_result = run_filter_stage(queries, compliance_cfg, min_volume=0)
+
+    out_dir = Path("out") / date.today().isoformat()
+    write_gsc_queries_csv(out_dir / "gsc_queries.csv", filter_result.kept)
+    write_flagged_csv(out_dir / "gsc_flagged.csv", filter_result.flagged)
+
+    typer.echo(
+        f"Done. {len(filter_result.kept)} queries written to {out_dir}/gsc_queries.csv "
+        f"({len(filter_result.flagged)} flagged to {out_dir}/gsc_flagged.csv). No API spend."
+    )
 
 
 @cache_app.command("clear")

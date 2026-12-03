@@ -2,7 +2,14 @@ import csv
 
 from scout.pipeline.cluster import Cluster
 from scout.pipeline.compliance import FlaggedRow
-from scout.pipeline.output import write_ads_themes, write_clusters_csv, write_flagged_csv, write_keywords_csv, write_run_log
+from scout.pipeline.output import (
+    write_ads_themes,
+    write_clusters_csv,
+    write_flagged_csv,
+    write_gsc_queries_csv,
+    write_keywords_csv,
+    write_run_log,
+)
 from scout.pipeline.score import ClusterScore
 from scout.providers.base import KeywordIdea
 
@@ -74,3 +81,24 @@ def test_run_log_records_params_and_spend(tmp_path):
     assert "API calls made: 4" in text
     assert "Cache hits: 2" in text
     assert "0.5000" in text
+
+
+def test_write_gsc_queries_csv_has_no_volume_or_cost_columns(tmp_path):
+    queries = [
+        KeywordIdea(
+            keyword="vo2 max test canada",
+            market="CA",
+            source="gsc",
+            clicks=12,
+            impressions=340,
+            position=4.2,
+        )
+    ]
+    path = tmp_path / "gsc_queries.csv"
+    write_gsc_queries_csv(path, queries)
+
+    rows = list(csv.DictReader(path.open(encoding="utf-8")))
+    assert set(rows[0].keys()) == {"query", "clicks", "impressions", "position"}
+    assert rows[0]["query"] == "vo2 max test canada"
+    assert rows[0]["clicks"] == "12"
+    assert rows[0]["position"] == "4.2"
