@@ -40,9 +40,10 @@ Storyline: moving our audience from tracking fitness data to recognizing the val
 
 ### 2026-12-09 · What should you expect from a VO2max test?
 - Status: planned
-- Brief: Walk through standard graded/ramp exercise test protocols and common alternatives (treadmill, cycle ergometer, field tests) in neutral, cited terms. FLAGGED: the original brief asked to describe AeroCardia's test as "less invasive" and detail app-guidance / stationary-bike / Zwift / phone integration — these are ARO2 product and comparative-superiority claims, which CLAUDE.md bans outright for pre-launch ARO2 ("make no ARO2 product claims," "do not mention accuracy or superiority"). Default: keep ARO2 to a generic "coming soon" mention with no feature claims unless Ewan explicitly overrides this rule for this post.
+- Brief: Walk through standard graded/ramp exercise test (CPET) protocols and common alternatives (treadmill, cycle ergometer, field tests) in neutral, cited terms. RESOLVED: the original brief's "less invasive"/app-guidance/Zwift/bike-integration ARO2 claims are dropped. Per the Claims Matrix (aerocardia.com/AeroCardia - AC-02/08 Regulatory/03 Claims and Labeling/01 Claims Assessment/Claims Matrix.xlsx), a closing ARO2 paragraph may use only already-approved, Low-risk claims: portability / "test at your gym or at home" (row 37; avoid "replaces a lab test, no lab needed"), and "see your readings in real time" (row 21; avoid "train safer"/health-safety framing). No "clinically accurate," "lab grade," or accuracy-percentage/equivalence language (rows 8-9). No CPET-replacement framing ("same results at home" is explicitly listed as a High-Risk Example to avoid). No continuous-VT1/VT2 claim — not in the matrix, unassessed, dropped for this post per Ewan's decision 2026-12-08.
 - ICP pain: Intimidated by lab testing / unsure what it actually involves.
-- Target keyword: TBD — check overlap with existing "vo2 max test vs smartwatch" (11-18) and "smartwatch vo2 max accuracy" (11-11); needs a distinct angle (e.g. "vo2 max test protocol").
+- Target keyword: vo2 max test protocol (locked 2026-12-08)
+- Sources log: sources/vo2-max-test-protocol-sources.md
 
 ### 2026-12-16 · Can breathwork improve your VO2max?
 - Status: planned
